@@ -3,11 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>sked — see who's free, walang tanungan</title>
     <meta
       name="description"
-      content="sked — see when your blockmates are free. Shared class schedules for student groups."
+      content="sked puts your week next to your blockmates' so you can see who's free right now — without asking the GC. Free on iPhone."
     />
-    <title>sked — see when your blockmates are free</title>
+    <meta property="og:title" content="sked — see who's free, walang tanungan" />
+    <meta
+      property="og:description"
+      content="Add your classes once. Add your blockmates by @handle. See who's free right now."
+    />
+    <meta property="og:image" content="https://mrkrphl.github.io/sked-legal/assets/shot-today.jpg" />
+    <meta name="apple-itunes-app" content="app-id=6790993674" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -23,54 +30,114 @@
         <a href="index.html" aria-current="page">home</a>
         <a href="privacy.html">privacy</a>
         <a href="support.html">support</a>
-        <a href="delete-account.html">delete account</a>
       </nav>
     </header>
 
-    <main>
-      <section class="card hero">
-        <div class="chip-row">
-          <span class="chip">for block sections &amp; study groups</span>
-          <span class="chip">free now, at a glance</span>
+    <main class="wide">
+      <section class="card hero hero-split">
+        <div>
+          <div class="chip-row">
+            <span class="chip">for blocks, barkadas &amp; orgs</span>
+            <span class="chip">free on iPhone</span>
+          </div>
+          <h1>sino free bukas? <span class="accent">sked knows.</span></h1>
+          <p class="tagline">
+            Put your class week next to your blockmates'. See who's free right now, plan the review
+            night, find the lab slot — without asking the GC.
+          </p>
+          <div class="cta-row">
+            <a class="button" href="https://apps.apple.com/app/id6790993674">get sked on the App Store</a>
+          </div>
+          <p class="fine">iPhone, iOS 17 or later.</p>
         </div>
-        <h1>see when your blockmates are free</h1>
-        <p class="tagline">
-          sked is a shared schedule for your section, org, or friend group. Add your class blocks,
-          join with a code, and know who's free right now — without spamming the GC.
-        </p>
-        <div class="cta-row">
-          <a class="button" href="support.html">get support</a>
-          <a class="button secondary" href="privacy.html">privacy policy</a>
+        <img class="phone" src="assets/shot-today.jpg" alt="sked's Today view: who's free right now, and the day's classes" />
+      </section>
+
+      <section class="steps">
+        <article class="card step">
+          <span class="step-n">1</span>
+          <h2>add your classes once</h2>
+          <p>Subject, room, days, time. They repeat every week. Blockmate already entered the same classes? Copy theirs in one tap.</p>
+        </article>
+        <article class="card step">
+          <span class="step-n">2</span>
+          <h2>send your link in the GC</h2>
+          <p>Pick an @handle, share your link or QR. They tap it, ask, you accept. Nothing is shared until you both say yes.</p>
+        </article>
+        <article class="card step">
+          <span class="step-n">3</span>
+          <h2>see who's free</h2>
+          <p>Everyone you add shows on Today, Week and Month. Overlaps are striped, so free time jumps out.</p>
+        </article>
+      </section>
+
+      <section class="card feature-row">
+        <img class="phone" src="assets/shot-people.jpg" alt="Choosing what one person sees of your week" />
+        <div>
+          <h2 class="section-title">you choose what each person sees</h2>
+          <ul class="ticks">
+            <li><b>Subject + room</b> for your blockmates</li>
+            <li><b>Subject</b> by default — no room</li>
+            <li><b>Busy</b> for the org — just the time, no class names</li>
+            <li><b>Hidden</b> for anyone who shouldn't see your week</li>
+          </ul>
+          <p>Don't want someone's week on yours? Turn it off. They're never told.</p>
         </div>
       </section>
 
-      <section class="feature-grid">
-        <article class="card feature">
-          <h2>join with a code</h2>
-          <p>Create a group for your block or squad and share a short code — no email invites needed.</p>
-        </article>
-        <article class="card feature">
-          <h2>who's free now</h2>
-          <p>A live strip shows who's in class and who's free, based on everyone's schedule today.</p>
-        </article>
-        <article class="card feature">
-          <h2>group timeline</h2>
-          <p>See the day's blocks stacked together so you can plan meetups around shared free time.</p>
-        </article>
-        <article class="card feature">
-          <h2>busy/free mode</h2>
-          <p>Share full subjects and rooms, or switch to busy/free only when you want more privacy.</p>
-        </article>
+      <section class="card feature-row reverse">
+        <div>
+          <h2 class="section-title">your week, in your calendar too</h2>
+          <p>
+            Turn on calendar sync and your classes land in Apple Calendar — or Google Calendar, if
+            that account is on your iPhone. Change a class in sked and your calendar follows.
+          </p>
+        </div>
+        <img class="phone" src="assets/shot-calendar.jpg" alt="sked classes showing in Apple Calendar" />
       </section>
 
-      <section class="card" style="margin-top: 1.25rem">
-        <h2 class="page-title" style="font-size: 1.35rem; margin-bottom: 0.75rem">get the app</h2>
-        <p class="lead" style="margin-bottom: 1rem">
-          sked is available on iOS and Android. Store links will appear here once listings are live.
-        </p>
-        <p style="margin: 0; color: var(--muted); font-size: 0.95rem">
-          Package: <code>app.mrkrphl.sked</code>
-        </p>
+      <section>
+        <h2 class="section-title center">the sked family</h2>
+        <div class="family">
+          <article class="card app">
+            <img class="phone" src="assets/shot-week.jpg" alt="sked week view" />
+            <h3>sked</h3>
+            <p>Your week and your people's, side by side.</p>
+            <a class="button small" href="https://apps.apple.com/app/id6790993674">App Store</a>
+          </article>
+          <article class="card app">
+            <img class="phone" src="assets/shot-tasks.jpg" alt="sked tasks: things due, tied to your classes" />
+            <h3>sked tasks</h3>
+            <p>What's due, pinned to the class it's for. Print the lab sheet, bring the extension cord.</p>
+            <a class="button small" href="https://apps.apple.com/app/id6832427039">App Store</a>
+          </article>
+          <article class="card app">
+            <img class="phone" src="assets/shot-quizzes.jpg" alt="sked quizzes: reviewers for each class" />
+            <h3>sked quizzes</h3>
+            <p>Write a reviewer for a class and quiz yourself before the long exam.</p>
+            <a class="button small" href="https://apps.apple.com/app/id6832427382">App Store</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="card faq">
+        <h2 class="section-title">questions</h2>
+        <details>
+          <summary>Is it free?</summary>
+          <p>Yes. Adding your classes, adding people and seeing who's free are free.</p>
+        </details>
+        <details>
+          <summary>Can anyone find me?</summary>
+          <p>No. There's no search and no directory. Someone needs your exact @handle, and you have to accept before anything is shared.</p>
+        </details>
+        <details>
+          <summary>Android?</summary>
+          <p>sked is on iPhone right now.</p>
+        </details>
+        <details>
+          <summary>How do I delete my account?</summary>
+          <p>In the app: account → Delete account. It removes your classes, your handle and everyone you added. <a href="delete-account.html">More on deletion</a>.</p>
+        </details>
       </section>
     </main>
 
@@ -78,7 +145,8 @@
       <p>
         &copy; sked ·
         <a href="privacy.html">Privacy</a> ·
-        <a href="support.html">Support</a>
+        <a href="support.html">Support</a> ·
+        <a href="delete-account.html">Delete account</a>
       </p>
     </footer>
   </body>
