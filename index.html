@@ -15,6 +15,7 @@
     />
     <meta property="og:image" content="https://mrkrphl.github.io/sked-legal/assets/shot-today.jpg" />
     <meta name="apple-itunes-app" content="app-id=6790993674" />
+    <meta name="theme-color" content="#faf8ff" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -22,19 +23,20 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <script src="main.js" defer></script>
   </head>
-  <body>
-    <header class="site-header">
+  <body class="landing">
+    <header class="site-header sticky">
       <a class="brand" href="index.html">sked</a>
       <nav class="nav" aria-label="Primary">
-        <a href="index.html" aria-current="page">home</a>
-        <a href="privacy.html">privacy</a>
-        <a href="support.html">support</a>
+        <a href="#try">try it</a>
+        <a href="#faq">faq</a>
+        <a class="button small" href="https://apps.apple.com/app/id6790993674">get sked</a>
       </nav>
     </header>
 
     <main class="wide">
-      <section class="card hero hero-split">
+      <section class="card hero hero-split" id="hero">
         <div>
           <div class="chip-row">
             <span class="chip">for blocks, barkadas &amp; orgs</span>
@@ -46,46 +48,95 @@
             night, find the lab slot — without asking the GC.
           </p>
           <div class="cta-row">
-            <a class="button" href="https://apps.apple.com/app/id6790993674">get sked on the App Store</a>
+            <a class="button big" href="https://apps.apple.com/app/id6790993674">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3.1-1.5z"/></svg>
+              get sked — it's free
+            </a>
+            <a class="button secondary" href="#try">try it here first</a>
+          </div>
+          <div class="qr-box desktop-only">
+            <img src="assets/qr-appstore.png" alt="QR code for sked on the App Store" width="96" height="96" />
+            <p><b>on a laptop?</b><br />scan with your iPhone camera to get sked.</p>
           </div>
           <p class="fine">iPhone, iOS 17 or later.</p>
         </div>
-        <img class="phone" src="assets/shot-today.jpg" alt="sked's Today view: who's free right now, and the day's classes" />
+        <div class="phone-stack">
+          <div class="phone-tabs" role="tablist" aria-label="App screens">
+            <button role="tab" aria-selected="true" data-shot="shot-today.jpg" data-alt="Today: who's free right now">today</button>
+            <button role="tab" aria-selected="false" data-shot="shot-week.jpg" data-alt="Week: your classes and your people's">week</button>
+            <button role="tab" aria-selected="false" data-shot="shot-people.jpg" data-alt="People: choose what each person sees">people</button>
+            <button role="tab" aria-selected="false" data-shot="shot-calendar.jpg" data-alt="Your classes in Apple Calendar">calendar</button>
+          </div>
+          <img id="phone-shot" class="phone" src="assets/shot-today.jpg" alt="Today: who's free right now" />
+        </div>
+      </section>
+
+      <section class="card demo reveal" id="try" aria-labelledby="try-title">
+        <div class="demo-head">
+          <div>
+            <h2 class="section-title" id="try-title">try it: who's free?</h2>
+            <p class="lead">Tap people to add them to your week. Lime is when <b>everyone</b> you picked is free.</p>
+          </div>
+          <div class="day-tabs" role="tablist" aria-label="Day">
+            <button role="tab" data-day="0" aria-selected="true">mon</button>
+            <button role="tab" data-day="1" aria-selected="false">tue</button>
+            <button role="tab" data-day="2" aria-selected="false">wed</button>
+            <button role="tab" data-day="3" aria-selected="false">thu</button>
+            <button role="tab" data-day="4" aria-selected="false">fri</button>
+          </div>
+        </div>
+        <div class="people-chips" aria-label="People">
+          <button class="person on" data-p="you" aria-pressed="true" disabled><span class="dot you"></span>you</button>
+          <button class="person on" data-p="paeng" aria-pressed="true"><span class="dot paeng"></span>paeng</button>
+          <button class="person" data-p="mavy" aria-pressed="false"><span class="dot mavy"></span>mavy</button>
+          <button class="person" data-p="joy" aria-pressed="false"><span class="dot joy"></span>joy</button>
+        </div>
+        <div class="grid-wrap">
+          <div class="hours" aria-hidden="true"></div>
+          <div class="day-grid" id="day-grid" aria-live="polite"></div>
+        </div>
+        <p class="free-line" id="free-line" aria-live="polite"></p>
       </section>
 
       <section class="steps">
-        <article class="card step">
+        <article class="card step reveal">
           <span class="step-n">1</span>
           <h2>add your classes once</h2>
-          <p>Subject, room, days, time. They repeat every week. Blockmate already entered the same classes? Copy theirs in one tap.</p>
+          <p>Subject, room, days, time. They repeat every week. Blockmate already typed in the same class? Copy theirs in one tap.</p>
         </article>
-        <article class="card step">
+        <article class="card step reveal">
           <span class="step-n">2</span>
           <h2>send your link in the GC</h2>
           <p>Pick an @handle, share your link or QR. They tap it, ask, you accept. Nothing is shared until you both say yes.</p>
         </article>
-        <article class="card step">
+        <article class="card step reveal">
           <span class="step-n">3</span>
           <h2>see who's free</h2>
           <p>Everyone you add shows on Today, Week and Month. Overlaps are striped, so free time jumps out.</p>
         </article>
       </section>
 
-      <section class="card feature-row">
-        <img class="phone" src="assets/shot-people.jpg" alt="Choosing what one person sees of your week" />
+      <section class="card feature-row reveal" aria-labelledby="vis-title">
+        <div class="vis-demo">
+          <p class="vis-label">what <b>mavy</b> sees of your 9:00 class</p>
+          <div class="vis-card" id="vis-card">
+            <span class="vis-subject">Data Structures</span>
+            <span class="vis-meta">9:00a – 10:30a · CS 301</span>
+          </div>
+        </div>
         <div>
-          <h2 class="section-title">you choose what each person sees</h2>
-          <ul class="ticks">
-            <li><b>Subject + room</b> for your blockmates</li>
-            <li><b>Subject</b> by default — no room</li>
-            <li><b>Busy</b> for the org — just the time, no class names</li>
-            <li><b>Hidden</b> for anyone who shouldn't see your week</li>
-          </ul>
-          <p>Don't want someone's week on yours? Turn it off. They're never told.</p>
+          <h2 class="section-title" id="vis-title">you choose what each person sees</h2>
+          <div class="vis-options" role="radiogroup" aria-label="What mavy sees">
+            <button role="radio" aria-checked="false" data-level="room"><b>Subject + room</b><span>for your blockmates</span></button>
+            <button role="radio" aria-checked="true" data-level="subject"><b>Subject</b><span>the default — no room</span></button>
+            <button role="radio" aria-checked="false" data-level="busy"><b>Busy</b><span>just the time, no class names</span></button>
+            <button role="radio" aria-checked="false" data-level="hidden"><b>Hidden</b><span>they see nothing of your week</span></button>
+          </div>
+          <p class="fine">Don't want someone's week on yours? Turn it off. They're never told.</p>
         </div>
       </section>
 
-      <section class="card feature-row reverse">
+      <section class="card feature-row reverse reveal">
         <div>
           <h2 class="section-title">your week, in your calendar too</h2>
           <p>
@@ -93,26 +144,26 @@
             that account is on your iPhone. Change a class in sked and your calendar follows.
           </p>
         </div>
-        <img class="phone" src="assets/shot-calendar.jpg" alt="sked classes showing in Apple Calendar" />
+        <img class="phone" src="assets/shot-calendar.jpg" alt="sked classes showing in Apple Calendar" loading="lazy" />
       </section>
 
-      <section>
+      <section class="reveal">
         <h2 class="section-title center">the sked family</h2>
         <div class="family">
           <article class="card app">
-            <img class="phone" src="assets/shot-week.jpg" alt="sked week view" />
+            <img class="phone" src="assets/shot-week.jpg" alt="sked week view" loading="lazy" />
             <h3>sked</h3>
             <p>Your week and your people's, side by side.</p>
             <a class="button small" href="https://apps.apple.com/app/id6790993674">App Store</a>
           </article>
           <article class="card app">
-            <img class="phone" src="assets/shot-tasks.jpg" alt="sked tasks: things due, tied to your classes" />
+            <img class="phone" src="assets/shot-tasks.jpg" alt="sked tasks: things due, tied to your classes" loading="lazy" />
             <h3>sked tasks</h3>
             <p>What's due, pinned to the class it's for. Print the lab sheet, bring the extension cord.</p>
             <a class="button small" href="https://apps.apple.com/app/id6832427039">App Store</a>
           </article>
           <article class="card app">
-            <img class="phone" src="assets/shot-quizzes.jpg" alt="sked quizzes: reviewers for each class" />
+            <img class="phone" src="assets/shot-quizzes.jpg" alt="sked quizzes: reviewers for each class" loading="lazy" />
             <h3>sked quizzes</h3>
             <p>Write a reviewer for a class and quiz yourself before the long exam.</p>
             <a class="button small" href="https://apps.apple.com/app/id6832427382">App Store</a>
@@ -120,7 +171,7 @@
         </div>
       </section>
 
-      <section class="card faq">
+      <section class="card faq reveal" id="faq">
         <h2 class="section-title">questions</h2>
         <details>
           <summary>Is it free?</summary>
@@ -139,7 +190,17 @@
           <p>In the app: account → Delete account. It removes your classes, your handle and everyone you added. <a href="delete-account.html">More on deletion</a>.</p>
         </details>
       </section>
+
+      <section class="card final-cta reveal">
+        <h2>sino free bukas?</h2>
+        <p>Get sked, add your classes, send your link in the GC. Two minutes, tops.</p>
+        <a class="button big" href="https://apps.apple.com/app/id6790993674">get sked — it's free</a>
+      </section>
     </main>
+
+    <a class="sticky-cta" id="sticky-cta" href="https://apps.apple.com/app/id6790993674" aria-hidden="true" tabindex="-1">
+      <span><b>sked</b> · see who's free</span><span class="pill">get — free</span>
+    </a>
 
     <footer class="site-footer">
       <p>
