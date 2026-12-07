@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Add a friend on sked and see when you're both free." />
+    <meta property="og:title" content="add me on sked" />
+    <meta property="og:description" content="See when we're both free. Tap to add me on sked." />
+    <meta name="apple-itunes-app" content="app-id=6790993674" />
+    <title>add me on sked</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">sked</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">home</a>
+        <a href="support.html">support</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card hero">
+        <h1 id="title">add me on sked</h1>
+        <p class="tagline" id="lead">see when we're both free.</p>
+        <div class="cta-row">
+          <a class="button" id="open" href="sked://add">open in sked</a>
+          <a class="button secondary" href="https://apps.apple.com/app/id6790993674">get sked on the App Store</a>
+        </div>
+        <p class="meta" id="hint">
+          already have sked? tap open in sked. new to sked? get it first, then come back and tap this link again.
+        </p>
+      </section>
+    </main>
+
+    <script>
+      // Links look like add.html?u=mavy (also add.html/mavy). Same handle rule as the app: 2-20 of a-z 0-9 . _
+      (function () {
+        var params = new URLSearchParams(location.search);
+        var raw = params.get('u') || params.get('U') || '';
+        if (!raw) {
+          var parts = location.pathname.split('/').filter(Boolean);
+          var i = parts.indexOf('add.html');
+          if (i >= 0 && parts[i + 1]) raw = parts[i + 1];
+        }
+        var handle = decodeURIComponent(raw).trim().replace(/^@/, '').toLowerCase();
+        if (!/^[a-z0-9_.]{2,20}$/.test(handle)) return;
+        document.getElementById('title').textContent = 'add @' + handle + ' on sked';
+        document.getElementById('lead').textContent = "see when you're both free.";
+        document.getElementById('open').href = 'sked://add?u=' + encodeURIComponent(handle);
+        document.title = 'add @' + handle + ' on sked';
+      })();
+    </script>
+  </body>
+</html>
