@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Support for sked — shared student schedules." />
+    <meta name="description" content="Support for sked — shared class timetables." />
     <title>Support — sked</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,10 +17,10 @@
     <header class="site-header">
       <a class="brand" href="index.html">sked</a>
       <nav class="nav" aria-label="Primary">
-        <a href="index.html">home</a>
-        <a href="privacy.html">privacy</a>
+        <a href="index.html" >home</a>
+        <a href="privacy.html" >privacy</a>
         <a href="support.html" aria-current="page">support</a>
-        <a href="delete-account.html">delete account</a>
+        <a href="delete-account.html" >delete account</a>
       </nav>
     </header>
 
@@ -42,44 +42,43 @@
         <h2 id="delete-data">Delete specific data (without deleting your account)</h2>
         <p>
           You can remove data and keep your account. Do it in the app, or email us. This does not
-          close your account — for that, see
-          <a href="#delete-account">delete your entire account</a>.
+          close your account — for that, see <a href="#delete-account">delete your entire account</a>.
         </p>
         <p>In the app:</p>
         <ul>
           <li>
-            <strong>Personal class blocks</strong> — Open <em>My schedule</em>, tap
-            <strong>delete</strong> on a personal block. Shared blocks stay with the group.
+            <strong>Class blocks</strong> — Open a class on Today, Week, or Month, then edit or
+            delete it. Your own classes and your copies of a blockmate's classes are both yours.
           </li>
           <li>
-            <strong>Subject folders and notes</strong> — Open the folder or note and delete it there.
+            <strong>People connections</strong> — Open <strong>People</strong> to withdraw a pending
+            request, decline an ask, or remove someone. Use the sharing controls next to a person to
+            set <em>Hidden</em>, <em>Busy</em>, <em>Subject</em>, or <em>Subject + room</em>, or turn
+            off their week on your calendar without telling them.
           </li>
           <li>
-            <strong>Profile photo</strong> — Open <em>Account</em> and remove your photo.
+            <strong>Profile photo and display name</strong> — Open <strong>Account</strong> to edit
+            your name and remove or change your photo. Your @handle is how people add you; email us
+            if you need help changing it.
           </li>
           <li>
-            <strong>Group events</strong> — Open an event you wrote and delete it.
+            <strong>Calendar sync</strong> — Open <strong>Account → calendar</strong> and turn it
+            off to remove the classes sked wrote to your phone's calendar.
           </li>
           <li>
-            <strong>Group to-dos</strong> — Open a to-do you wrote and delete it if you want it gone.
+            <strong>Tasks and quizzes</strong> — Delete tasks, reviewers, questions, and rounds from
+            the screen where you created them.
           </li>
           <li>
-            <strong>Quiz rounds and nudges</strong> — Delete them from the screen where you created
-            them.
-          </li>
-          <li>
-            <strong>Group membership</strong> — Open group <em>Settings</em>, tap <strong>leave</strong>
-            to remove yourself from a group.
-          </li>
-          <li>
-            <strong>Profile text</strong> — You can edit your display name, course or what you do,
-            purpose, and timezone in the app.
+            <strong>Older group-version content</strong> — Leave a group in group <em>Settings</em>;
+            delete personal blocks, group events, notes, folders, to-dos, quiz rounds, and nudges from
+            their screens.
           </li>
         </ul>
         <p>
-          If you can't find a delete control, or you want us to remove something we store (notes,
-          class blocks, photo, profile info, push token, or other content listed above) without
-          closing your account, email
+          If you can't find a delete control, or you want us to remove something we store (classes,
+          photo, profile info, people connections, push token, or other content listed above)
+          without closing your account, email
           <a href="mailto:mrkrphl0705@gmail.com?subject=sked%20data%20deletion%20request&amp;body=Please%20delete%20the%20following%20data%20from%20my%20sked%20account%20(without%20deleting%20my%20account)%3A%0A%0ASign-in%20email%3A%20%0A%0AData%20to%20delete%3A%20">
             mrkrphl0705@gmail.com
           </a>
@@ -90,24 +89,32 @@
         <p>
           Delete it in the app under <strong>Account → Delete account</strong> (immediate), or use
           the <a href="delete-account.html">account deletion page</a> to email us (within 30 days).
-          That page lists exactly what is deleted and what stays — including that group to-dos you
-          wrote are kept if the group remains, shared blocks stay with the group, and an Apple
-          subscription is not cancelled (cancel in Apple settings; Pro ends with your profile).
+          That page lists exactly what is deleted: your sign-in, profile, @handle, classes, people
+          connections, shared schedule snapshots, tasks, and quizzes. An Apple subscription is not
+          cancelled (cancel in Apple settings; Pro ends with your profile).
         </p>
 
         <h2>Common questions</h2>
         <ul>
           <li>
-            <strong>How do I join a group?</strong> — Ask a member for the 6-character group code, then
-            enter it during onboarding or from group settings.
+            <strong>How do I add someone?</strong> — Pick your @handle in onboarding, then share
+            your link or QR in the GC. They tap it or type your exact @handle, ask, and you accept.
           </li>
           <li>
-            <strong>Why can't I sign in?</strong> — Google and Apple sign-in require the installed app
-            (not Expo Go). Make sure you're on the latest build from the App Store or Play Store.
+            <strong>Who sees my schedule?</strong> — Only people you accept, at the level you choose
+            for each person: <em>Hidden</em>, <em>Busy</em>, <em>Subject</em> (the default), or
+            <em>Subject + room</em>. There is no search and no directory, and nothing is shared until
+            you both say yes.
           </li>
           <li>
-            <strong>Who sees my schedule?</strong> — Only members of groups you've joined. Admins can
-            set full detail or busy/free visibility per group.
+            <strong>Why can't I sign in?</strong> — Google and Apple sign-in need the installed app.
+            Make sure you're on the latest build from the App Store.
+          </li>
+          <li>
+            <strong>How does calendar sync work?</strong> — Open <strong>Account → calendar</strong>
+            and turn on <em>add classes to my calendar</em>. sked writes weekly events to a calendar
+            on this iPhone, so they show in Apple Calendar or in Google Calendar when that account is
+            on the phone. Calendar access stays on the device.
           </li>
           <li>
             <strong>How do I delete my account?</strong> — In the app: <strong>Account → Delete
@@ -117,21 +124,22 @@
           </li>
           <li>
             <strong>How do I delete some data but keep my account?</strong> —
-            <a href="support.html#delete-data">Delete specific data</a> — notes, class blocks, photo,
-            and other content in the app, or email us.
+            <a href="support.html#delete-data">Delete specific data</a> — classes, photo, people
+            connections, and other content in the app, or email us.
           </li>
         </ul>
 
         <h2>App info</h2>
         <ul>
-          <li>Package / bundle ID: <code>app.mrkrphl.sked</code></li>
-          <li>Platform: iOS and Android</li>
+          <li>Bundle IDs: <code>app.mrkrphl.sked</code> · <code>app.mrkrphl.sked.tasks</code> · <code>app.mrkrphl.sked.quizzes</code></li>
+          <li>Platform: iPhone (iOS 17 or later)</li>
         </ul>
 
         <p class="meta">
           Privacy: <a href="privacy.html">Privacy Policy</a> · Marketing:
           <a href="index.html">sked home</a>
         </p>
+
       </article>
     </main>
 
