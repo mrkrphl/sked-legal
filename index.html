@@ -3,11 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>sked — see who's free, walang tanungan</title>
     <meta
       name="description"
-      content="sked — see when your blockmates are free. Shared class schedules for student groups."
+      content="sked puts your week next to your blockmates' so you can see who's free right now — without asking the GC. Free on iPhone."
     />
-    <title>sked — see when your blockmates are free</title>
+    <meta property="og:title" content="sked — see who's free, walang tanungan" />
+    <meta
+      property="og:description"
+      content="Add your classes once. Add your blockmates by @handle. See who's free right now."
+    />
+    <meta property="og:image" content="https://mrkrphl.github.io/sked-legal/assets/shot-today.jpg" />
+    <meta name="apple-itunes-app" content="app-id=6790993674" />
+    <meta name="theme-color" content="#faf8ff" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -15,70 +23,191 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <script src="main.js" defer></script>
   </head>
-  <body>
-    <header class="site-header">
+  <body class="landing">
+    <header class="site-header sticky">
       <a class="brand" href="index.html">sked</a>
       <nav class="nav" aria-label="Primary">
-        <a href="index.html" aria-current="page">home</a>
-        <a href="privacy.html">privacy</a>
-        <a href="support.html">support</a>
-        <a href="delete-account.html">delete account</a>
+        <a href="#try">try it</a>
+        <a href="#faq">faq</a>
+        <a class="button small" href="https://apps.apple.com/app/id6790993674">get sked</a>
       </nav>
     </header>
 
-    <main>
-      <section class="card hero">
-        <div class="chip-row">
-          <span class="chip">for block sections &amp; study groups</span>
-          <span class="chip">free now, at a glance</span>
+    <main class="wide">
+      <section class="card hero hero-split" id="hero">
+        <div>
+          <div class="chip-row">
+            <span class="chip">for blocks, barkadas &amp; orgs</span>
+            <span class="chip">free on iPhone</span>
+          </div>
+          <h1>sino free bukas? <span class="accent">sked knows.</span></h1>
+          <p class="tagline">
+            Put your class week next to your blockmates'. See who's free right now, plan the review
+            night, find the lab slot — without asking the GC.
+          </p>
+          <div class="cta-row">
+            <a class="button big" href="https://apps.apple.com/app/id6790993674">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3.1-1.5z"/></svg>
+              get sked — it's free
+            </a>
+            <a class="button secondary" href="#try">try it here first</a>
+          </div>
+          <div class="qr-box desktop-only">
+            <img src="assets/qr-appstore.png" alt="QR code for sked on the App Store" width="96" height="96" />
+            <p><b>on a laptop?</b><br />scan with your iPhone camera to get sked.</p>
+          </div>
+          <p class="fine">iPhone, iOS 17 or later.</p>
         </div>
-        <h1>see when your blockmates are free</h1>
-        <p class="tagline">
-          sked is a shared schedule for your section, org, or friend group. Add your class blocks,
-          join with a code, and know who's free right now — without spamming the GC.
-        </p>
-        <div class="cta-row">
-          <a class="button" href="support.html">get support</a>
-          <a class="button secondary" href="privacy.html">privacy policy</a>
+        <div class="phone-stack">
+          <div class="phone-tabs" role="tablist" aria-label="App screens">
+            <button role="tab" aria-selected="true" data-shot="shot-today.jpg" data-alt="Today: who's free right now">today</button>
+            <button role="tab" aria-selected="false" data-shot="shot-week.jpg" data-alt="Week: your classes and your people's">week</button>
+            <button role="tab" aria-selected="false" data-shot="shot-people.jpg" data-alt="People: choose what each person sees">people</button>
+            <button role="tab" aria-selected="false" data-shot="shot-calendar.jpg" data-alt="Your classes in Apple Calendar">calendar</button>
+          </div>
+          <img id="phone-shot" class="phone" src="assets/shot-today.jpg" alt="Today: who's free right now" />
         </div>
       </section>
 
-      <section class="feature-grid">
-        <article class="card feature">
-          <h2>join with a code</h2>
-          <p>Create a group for your block or squad and share a short code — no email invites needed.</p>
+      <section class="card demo reveal" id="try" aria-labelledby="try-title">
+        <div class="demo-head">
+          <div>
+            <h2 class="section-title" id="try-title">try it: who's free?</h2>
+            <p class="lead">Tap people to add them to your week. Lime is when <b>everyone</b> you picked is free.</p>
+          </div>
+          <div class="day-tabs" role="tablist" aria-label="Day">
+            <button role="tab" data-day="0" aria-selected="true">mon</button>
+            <button role="tab" data-day="1" aria-selected="false">tue</button>
+            <button role="tab" data-day="2" aria-selected="false">wed</button>
+            <button role="tab" data-day="3" aria-selected="false">thu</button>
+            <button role="tab" data-day="4" aria-selected="false">fri</button>
+          </div>
+        </div>
+        <div class="people-chips" aria-label="People">
+          <button class="person on" data-p="you" aria-pressed="true" disabled><span class="dot you"></span>you</button>
+          <button class="person on" data-p="paeng" aria-pressed="true"><span class="dot paeng"></span>paeng</button>
+          <button class="person" data-p="mavy" aria-pressed="false"><span class="dot mavy"></span>mavy</button>
+          <button class="person" data-p="joy" aria-pressed="false"><span class="dot joy"></span>joy</button>
+        </div>
+        <div class="grid-wrap">
+          <div class="hours" aria-hidden="true"></div>
+          <div class="day-grid" id="day-grid" aria-live="polite"></div>
+        </div>
+        <p class="free-line" id="free-line" aria-live="polite"></p>
+      </section>
+
+      <section class="steps">
+        <article class="card step reveal">
+          <span class="step-n">1</span>
+          <h2>add your classes once</h2>
+          <p>Subject, room, days, time. They repeat every week. Blockmate already typed in the same class? Copy theirs in one tap.</p>
         </article>
-        <article class="card feature">
-          <h2>who's free now</h2>
-          <p>A live strip shows who's in class and who's free, based on everyone's schedule today.</p>
+        <article class="card step reveal">
+          <span class="step-n">2</span>
+          <h2>send your link in the GC</h2>
+          <p>Pick an @handle, share your link or QR. They tap it, ask, you accept. Nothing is shared until you both say yes.</p>
         </article>
-        <article class="card feature">
-          <h2>group timeline</h2>
-          <p>See the day's blocks stacked together so you can plan meetups around shared free time.</p>
-        </article>
-        <article class="card feature">
-          <h2>busy/free mode</h2>
-          <p>Share full subjects and rooms, or switch to busy/free only when you want more privacy.</p>
+        <article class="card step reveal">
+          <span class="step-n">3</span>
+          <h2>see who's free</h2>
+          <p>Everyone you add shows on Today, Week and Month. Overlaps are striped, so free time jumps out.</p>
         </article>
       </section>
 
-      <section class="card" style="margin-top: 1.25rem">
-        <h2 class="page-title" style="font-size: 1.35rem; margin-bottom: 0.75rem">get the app</h2>
-        <p class="lead" style="margin-bottom: 1rem">
-          sked is available on iOS and Android. Store links will appear here once listings are live.
-        </p>
-        <p style="margin: 0; color: var(--muted); font-size: 0.95rem">
-          Package: <code>app.mrkrphl.sked</code>
-        </p>
+      <section class="card feature-row reveal" aria-labelledby="vis-title">
+        <div class="vis-demo">
+          <p class="vis-label">what <b>mavy</b> sees of your 9:00 class</p>
+          <div class="vis-card" id="vis-card">
+            <span class="vis-subject">Data Structures</span>
+            <span class="vis-meta">9:00a – 10:30a · CS 301</span>
+          </div>
+        </div>
+        <div>
+          <h2 class="section-title" id="vis-title">you choose what each person sees</h2>
+          <div class="vis-options" role="radiogroup" aria-label="What mavy sees">
+            <button role="radio" aria-checked="false" data-level="room"><b>Subject + room</b><span>for your blockmates</span></button>
+            <button role="radio" aria-checked="true" data-level="subject"><b>Subject</b><span>the default — no room</span></button>
+            <button role="radio" aria-checked="false" data-level="busy"><b>Busy</b><span>just the time, no class names</span></button>
+            <button role="radio" aria-checked="false" data-level="hidden"><b>Hidden</b><span>they see nothing of your week</span></button>
+          </div>
+          <p class="fine">Don't want someone's week on yours? Turn it off. They're never told.</p>
+        </div>
+      </section>
+
+      <section class="card feature-row reverse reveal">
+        <div>
+          <h2 class="section-title">your week, in your calendar too</h2>
+          <p>
+            Turn on calendar sync and your classes land in Apple Calendar — or Google Calendar, if
+            that account is on your iPhone. Change a class in sked and your calendar follows.
+          </p>
+        </div>
+        <img class="phone" src="assets/shot-calendar.jpg" alt="sked classes showing in Apple Calendar" loading="lazy" />
+      </section>
+
+      <section class="reveal">
+        <h2 class="section-title center">the sked family</h2>
+        <div class="family">
+          <article class="card app">
+            <img class="phone" src="assets/shot-week.jpg" alt="sked week view" loading="lazy" />
+            <h3>sked</h3>
+            <p>Your week and your people's, side by side.</p>
+            <a class="button small" href="https://apps.apple.com/app/id6790993674">App Store</a>
+          </article>
+          <article class="card app">
+            <img class="phone" src="assets/shot-tasks.jpg" alt="sked tasks: things due, tied to your classes" loading="lazy" />
+            <h3>sked tasks</h3>
+            <p>What's due, pinned to the class it's for. Print the lab sheet, bring the extension cord.</p>
+            <a class="button small" href="https://apps.apple.com/app/id6832427039">App Store</a>
+          </article>
+          <article class="card app">
+            <img class="phone" src="assets/shot-quizzes.jpg" alt="sked quizzes: reviewers for each class" loading="lazy" />
+            <h3>sked quizzes</h3>
+            <p>Write a reviewer for a class and quiz yourself before the long exam.</p>
+            <a class="button small" href="https://apps.apple.com/app/id6832427382">App Store</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="card faq reveal" id="faq">
+        <h2 class="section-title">questions</h2>
+        <details>
+          <summary>Is it free?</summary>
+          <p>Yes. Adding your classes, adding people and seeing who's free are free. sked Pro (optional, yearly) unlocks unlimited quizzes in sked quizzes.</p>
+        </details>
+        <details>
+          <summary>Can anyone find me?</summary>
+          <p>No. There's no search and no directory. Someone needs your exact @handle, and you have to accept before anything is shared.</p>
+        </details>
+        <details>
+          <summary>Android?</summary>
+          <p>sked is on iPhone right now.</p>
+        </details>
+        <details>
+          <summary>How do I delete my account?</summary>
+          <p>In the app: account → Delete account. It removes your classes, your handle and everyone you added. <a href="delete-account.html">More on deletion</a>.</p>
+        </details>
+      </section>
+
+      <section class="card final-cta reveal">
+        <h2>sino free bukas?</h2>
+        <p>Get sked, add your classes, send your link in the GC. Two minutes, tops.</p>
+        <a class="button big" href="https://apps.apple.com/app/id6790993674">get sked — it's free</a>
       </section>
     </main>
+
+    <a class="sticky-cta" id="sticky-cta" href="https://apps.apple.com/app/id6790993674" aria-hidden="true" tabindex="-1">
+      <span><b>sked</b> · see who's free</span><span class="pill">get — free</span>
+    </a>
 
     <footer class="site-footer">
       <p>
         &copy; sked ·
         <a href="privacy.html">Privacy</a> ·
-        <a href="support.html">Support</a>
+        <a href="support.html">Support</a> ·
+        <a href="delete-account.html">Delete account</a>
       </p>
     </footer>
   </body>
