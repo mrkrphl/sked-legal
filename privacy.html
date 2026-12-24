@@ -27,7 +27,7 @@
     <main>
       <article class="card prose">
         <h1 class="page-title">privacy policy</h1>
-        <p class="lead">Last updated: December 20, 2026</p>
+        <p class="lead">Last updated: December 25, 2026</p>
 
         <p>
           sked ("we", "our", or "the app") helps you share your class schedule with people you
@@ -68,7 +68,9 @@
           </li>
           <li>
             <strong>Pro</strong> — If you buy sked Pro on iOS, we store a Pro flag on your profile.
-            Purchases go through Apple and RevenueCat. We do not receive your card details.
+            Purchases go through Apple and RevenueCat. RevenueCat receives your sked account ID and
+            your sked purchase history so Pro works on your account. We do not receive your card
+            details.
           </li>
           <li>
             <strong>Push token</strong> — If you allow notifications, we store a push token so we can
@@ -80,9 +82,13 @@
           </li>
           <li>
             <strong>Analytics</strong> — We use PostHog to record app opens, sign-up, onboarding
-            complete, and other core actions. PostHog uses an anonymous ID and may process technical
-            request data (such as IP address) under its own policies; we configure it without
-            IP-based location enrichment.
+            complete, and other core actions, along with basic device and app version details. Before
+            you sign in, these use a random ID. Once you sign in, they are linked to your sked
+            account ID, with how you signed in (Apple or Google) and whether you used Apple's Hide
+            My Email. We do not send PostHog your name, email address, or schedule. PostHog may
+            process technical request data (such as IP address) under its own policies; we configure
+            it without IP-based location enrichment. We do not use this data to track you across
+            other companies' apps or websites.
           </li>
           <li>
             <strong>Crash and performance</strong> — Older group-version builds may send crash and
@@ -207,8 +213,10 @@
           settings. Pro ends when your profile is deleted.
         </p>
         <p>
-          Analytics and crash data held by PostHog and Sentry is not linked to your name or email
-          and expires according to their retention policies.
+          Analytics recorded while you were signed in stays with PostHog under your old sked account
+          ID, and purchase records stay with RevenueCat under the same ID. Neither includes your name
+          or email. Analytics and any crash data held by Sentry from older builds expire according to
+          those providers' retention policies.
         </p>
 
         <h2>Children</h2>
