@@ -209,14 +209,27 @@
           </li>
         </ul>
         <p>
-          Deleting your account does not cancel an Apple subscription. Cancel that in Apple
-          settings. Pro ends when your profile is deleted.
+          Deleting your account does not cancel an Apple subscription. Cancel that in
+          <a href="https://apps.apple.com/account/subscriptions">Apple settings</a>. Pro ends
+          when your profile is deleted.
         </p>
         <p>
-          Analytics recorded while you were signed in stays with PostHog under your old sked account
-          ID, and purchase records stay with RevenueCat under the same ID. Neither includes your name
-          or email. Analytics and any crash data held by Sentry from older builds expire according to
-          those providers' retention policies.
+          <strong>Analytics.</strong> We ask PostHog to delete the analytics linked to your sked
+          account ID, including activity from before you signed in that was linked to it. PostHog can
+          take a week or more to clear it, and its backups expire on its own schedule. Activity from a
+          random ID that was never linked to an account stays, because we cannot tell whose it is.
+        </p>
+        <p>
+          <strong>Purchases.</strong> We delete your customer and purchase record at RevenueCat. Apple
+          keeps its own record of what you bought, and we cannot delete it. If you subscribed on this
+          Apple Account, you can restore it with a new sked account.
+        </p>
+        <p>
+          If a service does not answer, we keep your account ID and try again. We repeat the deletion
+          for 30 days to catch late data, then remove the ID.
+        </p>
+        <p>
+          Any crash data held by Sentry from older builds expires according to its retention policy.
         </p>
 
         <h2>Children</h2>
